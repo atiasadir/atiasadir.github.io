@@ -3,6 +3,7 @@ title: "Why I built KubeShrink: the cluster that wouldn't shrink"
 description: Replicas went down, the node count didn't. Why that happens, and a read-only tool that explains it with evidence.
 tags: [kubernetes, autoscaling, karpenter, finops]
 image: /assets/images/social/why-i-built-kubeshrink.png
+date: 2026-11-30
 ---
 
 A team lowers its replicas for the weekend, from 3 to 1. Monday the bill arrives, and the node-hours are flat. Pods request a third of what the nodes offer, yet the nodes stay.

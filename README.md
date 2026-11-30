@@ -32,11 +32,11 @@ npx playwright@1.49.0 install chromium && node scripts/social-card.js
 
 ## Publish a post
 
-Move a draft to `_posts/YYYY-MM-DD-slug.md`. A future date schedules it: `future: false` keeps it off the site until that date, and the deploy workflow rebuilds every Monday at 06:00 UTC (and on every push).
+Move a draft to `_posts/YYYY-MM-DD-slug.md`. Date the post by when the work happened. `future: false` keeps future-dated posts off the site.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds with the official GitHub Pages Jekyll action and deploys on push to `main`, manually, and weekly. Pages source: GitHub Actions.
+`.github/workflows/pages.yml` builds with the official GitHub Pages Jekyll action and deploys on push to `main` and manually. Pages source: GitHub Actions.
 
 ## Custom domain (later)
 

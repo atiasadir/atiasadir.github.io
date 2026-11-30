@@ -6,9 +6,8 @@ tags: [argo-cd, helm, gitops, semver, oci]
 series: "Argo CD at scale"
 series_part: 1
 image: /assets/images/social/argo-cd-immutable-helm-chart-versions.png
+date: 2026-01-15
 ---
-
-_This decision was made in January 2026._
 
 For a while, some of our infrastructure changes simply didn't land. A pipeline built a chart, pushed it to the registry and reported success. Argo CD showed every application as Synced and Healthy. And the cluster kept running the old configuration.
 

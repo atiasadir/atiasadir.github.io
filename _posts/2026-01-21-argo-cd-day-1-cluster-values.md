@@ -6,9 +6,8 @@ tags: [argo-cd, helm, gitops, kubernetes]
 series: "Argo CD at scale"
 series_part: 2
 image: /assets/images/social/argo-cd-day-1-cluster-values.png
+date: 2026-01-21
 ---
-
-_This decision was made in January 2026._
 
 Provisioning a new cluster should be boring. You create it, Argo CD connects, the infrastructure components roll out, done. On our platform, that last step had a catch: the components didn't know anything about the new cluster yet.
 

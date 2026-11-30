@@ -6,11 +6,10 @@ tags: [argo-cd, helm, gitops, cmp, configmap]
 series: "Argo CD at scale"
 series_part: 3
 image: /assets/images/social/argo-cd-late-binding-values-cmp.png
+date: 2026-02-01
 ---
 
-_This decision was made in February 2026._
-
-In the [previous post]({{ '/2026/12/07/argo-cd-day-1-cluster-values/' | relative_url }}), we gave new clusters a way to get their infrastructure on day one: cluster setup writes a ConfigMap describing the cluster, and each component falls back to it when its generated values are missing. It worked, but it was a fallback. Values were still baked into charts at build time, one file per cluster, and the chart still had to be rebuilt whenever the inventory changed.
+In the [previous post]({{ '/2026/01/21/argo-cd-day-1-cluster-values/' | relative_url }}), we gave new clusters a way to get their infrastructure on day one: cluster setup writes a ConfigMap describing the cluster, and each component falls back to it when its generated values are missing. It worked, but it was a fallback. Values were still baked into charts at build time, one file per cluster, and the chart still had to be rebuilt whenever the inventory changed.
 
 This post is about the next step: moving value resolution from build time to sync time, so a chart doesn't need to know which clusters exist.
 

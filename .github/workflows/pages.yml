@@ -4,9 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # Mondays 06:00 UTC: rebuild so scheduled posts go live on their date.
-    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
