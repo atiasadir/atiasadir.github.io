@@ -1,0 +1,19 @@
+{% assign share_url = page.url | absolute_url %}
+<section class="share" aria-label="Share this post">
+  <span class="share-label">Found this useful? Share it.</span>
+  <div class="share-buttons">
+    <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" target="_blank" rel="noopener">{% include icon.html name='linkedin' %}LinkedIn</a>
+    <a class="pill" href="https://x.com/intent/post?text={{ page.title | url_encode }}&amp;url={{ share_url | url_encode }}{% if site.author.twitter and site.author.twitter != '' %}&amp;via={{ site.author.twitter }}{% endif %}" target="_blank" rel="noopener">{% include icon.html name='x' %}X</a>
+    <button class="pill" type="button" data-copy="{{ share_url }}">{% include icon.html name='link' %}<span>Copy link</span></button>
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var label = b.querySelector('span'), url = b.getAttribute('data-copy');
+    function done() { label.textContent = 'Copied!'; setTimeout(function () { label.textContent = 'Copy link'; }, 2000); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done); }
+    else { var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  });
+});
+</script>

@@ -1,0 +1,8 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home"><span class="brand-mark" aria-hidden="true">AA</span><span class="brand-name">{{ site.title }}</span></a>
+    <nav class="site-nav" aria-label="Main">
+      {% for item in site.nav %}{% assign active = false %}{% if item.url == '/' %}{% if page.url == '/' or page.url contains '/page' or page.layout == 'post' %}{% assign active = true %}{% endif %}{% elsif page.url contains item.url %}{% assign active = true %}{% endif %}<a href="{{ item.url | relative_url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>

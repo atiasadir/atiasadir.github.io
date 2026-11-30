@@ -1,0 +1,19 @@
+---
+layout: default
+title: Series
+permalink: /series/
+description: Multi-part deep dives, in reading order.
+---
+<header class="article-header">
+  <h1>Series</h1>
+  <p class="lead">Multi-part deep dives, in reading order.</p>
+</header>
+{% assign groups = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
+{% if groups.size == 0 %}<p class="empty">No series yet.</p>{% endif %}
+{% for g in groups %}
+<section class="series-box" id="{{ g.name | slugify }}">
+  <div class="series-head"><span class="kicker">Series</span><strong>{{ g.name }}</strong><span class="count">{{ g.items.size }} part{% if g.items.size != 1 %}s{% endif %}</span></div>
+  {% assign parts = g.items | sort: "series_part" %}
+  <ol class="series-parts">{% for p in parts %}<li value="{{ p.series_part }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ol>
+</section>
+{% endfor %}

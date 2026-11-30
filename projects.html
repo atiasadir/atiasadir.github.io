@@ -1,0 +1,12 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<header class="article-header">
+  <h1>Projects</h1>
+  <p class="lead">Things I own, lead or contribute to, with the problem, the design and what came of it.</p>
+</header>
+<div class="cards">
+{% assign projects = site.projects | sort: "order" %}{% for p in projects %}{% include project-card.html project=p %}{% endfor %}
+</div>

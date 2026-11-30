@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }} &middot; Views are my own.</span>
+    <span class="links">
+      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+      {% if site.author.linkedin and site.author.linkedin != "" %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
+      {% if site.author.twitter and site.author.twitter != "" %}<a href="https://x.com/{{ site.author.twitter }}">X</a>{% endif %}
+      <a href="{{ '/series/' | relative_url }}">Series</a>
+      <a href="{{ '/tags/' | relative_url }}">Tags</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </span>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="200" viewBox="0 0 990 200" font-family="Helvetica, Arial, sans-serif"><style>
+rect[fill="#ffffff"]{fill:none}
+@media (prefers-color-scheme: dark){
+[fill="#1f2328"]{fill:#e6edf3}
+[fill="#57606a"]{fill:#9198a1}
+[stroke="#8c959f"]{stroke:#6e7681}
+[fill="#f6f8fa"]{fill:#1c2128}
+[fill="#ddf4ff"]{fill:#0c2d4a}
+[stroke="#0969da"]{stroke:#4493f8}
+[fill="#dafbe1"]{fill:#0f2e1a}
+[stroke="#1a7f37"]{stroke:#3fb950}
+[fill="#fff1e5"]{fill:#3a1f0d}
+[stroke="#bc4c00"]{stroke:#db6d28}
+}
+</style><rect width="990" height="200" fill="#ffffff"/><text x="20" y="34" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Late binding: values resolved at every sync</text><rect x="20" y="70" width="170" height="70" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/><text x="105.0" y="100.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Cluster-info</text><text x="105.0" y="117.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">ConfigMap</text><text x="202" y="113" font-size="26" fill="#57606a" text-anchor="middle" font-weight="normal">→</text><rect x="215" y="70" width="170" height="70" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/><text x="300.0" y="100.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">CMP sidecar</text><text x="300.0" y="117.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">renders values template</text><text x="397" y="113" font-size="26" fill="#57606a" text-anchor="middle" font-weight="normal">→</text><rect x="410" y="70" width="170" height="70" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/><text x="495.0" y="100.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">helm template</text><text x="495.0" y="117.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">base + rendered values</text><text x="592" y="113" font-size="26" fill="#57606a" text-anchor="middle" font-weight="normal">→</text><rect x="605" y="70" width="170" height="70" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/><text x="690.0" y="100.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">yq</text><text x="690.0" y="117.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">to a JSON stream</text><text x="787" y="113" font-size="26" fill="#57606a" text-anchor="middle" font-weight="normal">→</text><rect x="800" y="70" width="170" height="70" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/><text x="885.0" y="100.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Argo CD</text><text x="885.0" y="117.83333333333333" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">applies the diff</text><text x="20" y="180" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Runs on every sync or refresh. A ConfigMap change alone does not trigger one, so cluster setup requests a refresh.</text></svg>

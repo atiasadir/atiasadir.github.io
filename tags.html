@@ -1,0 +1,19 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+description: Posts by topic.
+---
+<header class="article-header">
+  <h1>Tags</h1>
+  <p class="lead">Posts by topic.</p>
+</header>
+{% assign tags = site.tags | sort %}
+{% if tags.size == 0 %}<p class="empty">No tags yet.</p>{% endif %}
+<div class="tag-cloud">{% for t in tags %}<a class="tag" href="#{{ t[0] | slugify }}">{{ t[0] }}<span>{{ t[1].size }}</span></a>{% endfor %}</div>
+{% for t in tags %}
+<section class="tag-section" id="{{ t[0] | slugify }}">
+  <h2 class="section-title">{{ t[0] }}</h2>
+  <ul class="post-list">{% for post in t[1] %}{% include post-item.html post=post %}{% endfor %}</ul>
+</section>
+{% endfor %}

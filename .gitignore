@@ -1,0 +1,21 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock
+.DS_Store
+node_modules/
+package.json
+package-lock.json
+# Kept local, never published
+_drafts/
+talks.md
+_projects/zz-placeholder.md
+assets/img/posts/dependency-order.svg
+assets/images/social/argo-cd-dependency-aware-rollouts.png
+assets/images/social/fleet-right-sizing-with-vpa.png
+assets/images/social/karpenter-consolidation-oscillation.png
+assets/images/social/self-hosted-vpa-vs-aks-addon.png
+.jekyll-cache/
+.sass-cache/

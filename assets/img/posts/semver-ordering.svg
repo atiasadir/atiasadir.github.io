@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="330" viewBox="0 0 740 330" font-family="Helvetica, Arial, sans-serif"><style>
+rect[fill="#ffffff"]{fill:none}
+@media (prefers-color-scheme: dark){
+[fill="#1f2328"]{fill:#e6edf3}
+[fill="#57606a"]{fill:#9198a1}
+[stroke="#8c959f"]{stroke:#6e7681}
+[fill="#f6f8fa"]{fill:#1c2128}
+[fill="#ddf4ff"]{fill:#0c2d4a}
+[stroke="#0969da"]{stroke:#4493f8}
+[fill="#dafbe1"]{fill:#0f2e1a}
+[stroke="#1a7f37"]{stroke:#3fb950}
+[fill="#fff1e5"]{fill:#3a1f0d}
+[stroke="#bc4c00"]{stroke:#db6d28}
+}
+</style><rect width="740" height="330" fill="#ffffff"/><text x="20" y="34" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Semver ordering, highest first</text><rect x="40" y="60" width="320" height="44" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text x="200.0" y="86.66666666666667" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">1.4.2-official-20260118.1</text><text x="380" y="87" font-size="14" fill="#57606a" text-anchor="start" font-weight="normal">Official build: picked by the range</text><rect x="40" y="120" width="320" height="44" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/><text x="200.0" y="146.66666666666666" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">1.4.1-official-20260115.4</text><text x="380" y="147" font-size="14" fill="#57606a" text-anchor="start" font-weight="normal">Previous official build</text><rect x="40" y="180" width="320" height="44" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/><text x="200.0" y="206.66666666666666" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">0.0.1</text><text x="380" y="207" font-size="14" fill="#57606a" text-anchor="start" font-weight="normal">Lowest real chart version</text><rect x="40" y="240" width="320" height="44" rx="8" fill="#fff1e5" stroke="#bc4c00" stroke-width="2"/><text x="200.0" y="266.6666666666667" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">0-1.4.2-pr-20260118.3</text><text x="380" y="267" font-size="14" fill="#57606a" text-anchor="start" font-weight="normal">Base version 0: never matched by a range</text><text x="20" y="312" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Test builds exist in the registry but only deploy when pinned to their exact version.</text></svg>

@@ -1,0 +1,7 @@
+{% assign p = include.project %}
+<a class="card{% if p.title contains '[' %} placeholder{% endif %}" href="{{ p.url | relative_url }}">
+  <span class="arrow" aria-hidden="true">&rarr;</span>
+  <h3>{{ p.title }}</h3>
+  <p>{{ p.summary }}</p>
+  <div class="meta">{% if p.role %}<span>{{ p.role | strip_html }}</span>{% endif %}{% if p.stack %}<span class="stack">{{ p.stack }}</span>{% endif %}</div>
+</a>

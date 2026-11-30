@@ -1,0 +1,20 @@
+{% if page.series %}
+{% assign sp = site.posts | where: "series", page.series | sort: "series_part" %}
+{% assign total = sp.size %}{% if page.series_total %}{% assign total = page.series_total %}{% endif %}
+{% assign idx = 0 %}{% for p in sp %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign next_i = idx | plus: 1 %}
+{% assign more_coming = false %}{% if next_i >= sp.size and page.series_complete != true %}{% assign more_coming = true %}{% endif %}
+{% if include.where == "top" %}
+<aside class="series-box" aria-label="Series: {{ page.series }}">
+  <div class="series-head"><span class="kicker">Series</span><strong>{{ page.series }}</strong><span class="count">{% if more_coming %}Part {{ page.series_part }} &middot; more parts coming{% else %}Part {{ page.series_part }} of {{ total }}{% endif %}</span></div>
+  <ol class="series-parts">{% for p in sp %}<li value="{{ p.series_part }}"{% if p.url == page.url %} class="current" aria-current="page"{% endif %}>{% if p.url == page.url %}{{ p.title }}{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>{% endfor %}</ol>
+  {% if more_coming %}<p class="series-more">More parts are on the way. Follow along with <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>{% endif %}
+</aside>
+{% else %}
+{% assign prev_i = idx | minus: 1 %}
+<nav class="series-nav" aria-label="More in this series">
+  {% if idx > 0 %}{% assign prev = sp[prev_i] %}<a class="prev" href="{{ prev.url | relative_url }}"><small>&larr; Part {{ prev.series_part }}</small>{{ prev.title }}</a>{% endif %}
+  {% if next_i < sp.size %}{% assign nxt = sp[next_i] %}<a class="next" href="{{ nxt.url | relative_url }}"><small>Part {{ nxt.series_part }} &rarr;</small>{{ nxt.title }}</a>{% elsif more_coming %}<a class="next upcoming" href="{{ '/feed.xml' | relative_url }}"><small>Part {{ page.series_part | plus: 1 }} &middot; coming soon</small>Subscribe via RSS to get it</a>{% endif %}
+</nav>
+{% endif %}
+{% endif %}

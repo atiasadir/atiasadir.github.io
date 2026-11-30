@@ -1,0 +1,74 @@
+title: Adir Atias
+tagline: Kubernetes, autoscaling and cloud infrastructure
+description: >-
+  Notes and projects by Adir Atias on Kubernetes, autoscaling, cost and
+  cloud infrastructure.
+author:
+  name: Adir Atias
+  github: atiasadir
+  linkedin:
+  twitter:
+  avatar: ""
+
+# User site. To use a custom domain later: add a CNAME file with the domain,
+# set the domain in the repo's Pages settings, and change url below.
+url: "https://atiasadir.github.io"
+baseurl: ""
+lang: en
+timezone: Asia/Jerusalem
+# Scheduled posts (future dates) stay unpublished until their date.
+future: false
+
+# Social cards (Open Graph and Twitter) come from jekyll-seo-tag: title, description
+# and image. scripts/social-card.js renders a card image per post.
+social:
+  name: Adir Atias
+  links:
+    - https://github.com/atiasadir
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+
+permalink: /:year/:month/:day/:title/
+paginate: 10
+paginate_path: "/page:num/"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/images/social-default.png }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+nav:
+  - { title: Blog, url: / }
+  - { title: Projects, url: /projects/ }
+  - { title: About, url: /about/ }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - docker-compose.yml
+  - scripts
+  - node_modules
+  - package.json
+  - package-lock.json

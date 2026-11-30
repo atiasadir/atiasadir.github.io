@@ -1,0 +1,9 @@
+{% assign p = include.post %}{% assign words = p.content | number_of_words %}{% assign minutes = words | plus: 199 | divided_by: 200 %}
+<li>
+  <a class="post-item" href="{{ p.url | relative_url }}">
+    <div class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time><span class="dot">&middot;</span><span>{{ minutes }} min read</span>{% if p.series %}<span class="dot">&middot;</span><span class="series-chip">{{ p.series }}{% if p.series_part %} &middot; Part {{ p.series_part }}{% endif %}</span>{% endif %}{% if p.path contains '_drafts' %}<span class="draft-badge">Draft</span>{% endif %}</div>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description | default: p.excerpt | strip_html | truncatewords: 36 }}</p>
+    {% if p.tags.size > 0 %}<div class="tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+  </a>
+</li>

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article>
+  <header class="article-header">
+    <div class="meta"><a href="{{ '/projects/' | relative_url }}">Projects</a></div>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+  </header>
+  <dl class="facts">
+    {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+    {% if page.status %}<div><dt>Status</dt><dd>{{ page.status }}</dd></div>{% endif %}
+    {% if page.stack %}<div><dt>Stack</dt><dd>{{ page.stack }}</dd></div>{% endif %}
+    {% if page.repo %}<div><dt>Source</dt><dd><a href="{{ page.repo }}">{{ page.repo | remove: 'https://' }}</a></dd></div>{% endif %}
+  </dl>
+  <div class="prose">{{ content }}</div>
+  <p class="back"><a href="{{ '/projects/' | relative_url }}">&larr; All projects</a></p>
+</article>
