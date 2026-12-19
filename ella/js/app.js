@@ -11,7 +11,7 @@
       { id: "w1", title: "שבוע 1", tasks: ["לתרגל אנלוגיות במפת הכוכבים", "לתרגל השלמת משפטים", "לעבור על אוצר מילים"] },
       { id: "w2", title: "שבוע 2", tasks: ["לתרגל בעיות מילוליות", "לתרגל מספרים בצורות", "לחזור על אנלוגיות"] },
       { id: "w3", title: "שבוע 3", tasks: ["לתרגל צורות ודפוסים", "לתרגל יוצא דופן", "לחזור על השלמת משפטים"] },
-      { id: "w4", title: "שבוע 4", tasks: ["לעבור על כל 5 הפרקים הרשמיים", "לתרגל ידע כללי", "לחגוג את סיום שלב הבסיס"] }
+      { id: "w4", title: "שבוע 4", tasks: ["לעבור על כל 5 הפרקים המרכזיים", "לתרגל ידע כללי", "לחגוג את סיום שלב הבסיס"] }
     ]},
     { phase: "שבועות 5–7: העמקה, טכניקות וזמנים", note: "25 דקות — משפט קשר באנלוגיות, אסטרטגיות צורות ומספרים, ומיני־סימולציה שבועית.", weeks: [
       { id: "w5", title: "שבוע 5", tasks: ["לתרגל אנלוגיות עם משפט קשר", "לעשות מיני־סימולציה אחת", "לחזור על טעויות"] },
@@ -21,7 +21,7 @@
     { phase: "שבועות 8–10: סימולציות וביטחון עצמי", note: "סימולציה מלאה אחת בשבוע, חיזוק נקודות חלשות, והכנה רגשית רגועה.", weeks: [
       { id: "w8", title: "שבוע 8", tasks: ["לעשות סימולציה מלאה", "לחזק את הפרק החלש", "לנוח ולשחק בלי לחץ"] },
       { id: "w9", title: "שבוע 9", tasks: ["לעשות סימולציה מלאה", "לחזור על הסברים לטעויות", "לתרגל נשימות רגועות לפני תרגול"] },
-      { id: "w10", title: "שבוע 10", tasks: ["סימולציה אחרונה בקצב רגוע", "לחזור רק על מה שעדיין מאתגר", "להגיע למבחן עם ביטחון ושינה טובה"] }
+      { id: "w10", title: "שבוע 10", tasks: ["סימולציה אחרונה בקצב רגוע", "לחזור רק על מה שעדיין מאתגר", "להגיע לאתגר הגדול עם ביטחון ושינה טובה"] }
     ]}
   ];
 
@@ -92,12 +92,12 @@
   function renderMap() {
     view = "map";
     app.innerHTML = topbar() + `
-      <section class="hero"><div class="hero-copy"><div class="small">מחוננים שלב ב׳ • כיתה ב׳</div><h1>מוכנה להמריא, אלה?</h1><p>שמונה כוכבי לכת, שאלות שמתחדשות בכל סבב, ואתגר גלקסיה כמו במבחן האמיתי. צברי כוכבים וגבישים בקצב שלך.</p><div class="hero-actions"><button class="btn" id="goSim">🛰️ אתגר הגלקסיה</button><button class="btn secondary" id="goPlan">📅 התוכנית שלי</button></div></div><div class="rocket-scene" aria-hidden="true"><div class="planet-large"></div><div class="rocket">🚀</div></div></section>
+      <section class="hero"><div class="hero-copy"><div class="small">אתגרי חשיבה וחשבון • כיתה ב׳</div><h1>מוכנה להמריא, אלה?</h1><p>שמונה כוכבי לכת, שאלות שמתחדשות בכל סבב, ואתגר גלקסיה עם שעון. צברי כוכבים וגבישים בקצב שלך.</p><div class="hero-actions"><button class="btn" id="goSim">🛰️ אתגר הגלקסיה</button><button class="btn secondary" id="goPlan">📅 התוכנית שלי</button></div></div><div class="rocket-scene" aria-hidden="true"><div class="planet-large"></div><div class="rocket">🚀</div></div></section>
       <div class="section-head"><h2>מפת הכוכבים</h2><span class="muted">${crystals()} מתוך 8 הושלמו</span></div>
       <div class="map-grid">${Q.PLANETS.map((w) => {
         const done = !!save.crystals[w.id];
         const best = save.best[w.id] || 0;
-        return `<button class="world ${done ? "done" : ""}" data-world="${w.id}" style="--p1:${w.color[0]};--p2:${w.color[1]};--glow:${w.color[2]}"><div class="orb" aria-hidden="true">${w.symbol}</div><span class="badge ${w.official ? "official" : ""}">${w.official ? "חלק רשמי במבחן" : "חיזוק והעשרה"}</span><strong>${w.name}</strong><div class="desc">${esc(w.desc)}</div><span class="status">${done ? "💎 הושלם · ⭐ " + best : "תרגול · ⭐ " + best}</span></button>`;
+        return `<button class="world ${done ? "done" : ""}" data-world="${w.id}" style="--p1:${w.color[0]};--p2:${w.color[1]};--glow:${w.color[2]}"><div class="orb" aria-hidden="true">${w.symbol}</div><span class="badge ${w.official ? "official" : ""}">${w.official ? "מסלול מרכזי" : "חיזוק והעשרה"}</span><strong>${w.name}</strong><div class="desc">${esc(w.desc)}</div><span class="status">${done ? "💎 הושלם · ⭐ " + best : "תרגול · ⭐ " + best}</span></button>`;
       }).join("")}</div>
       <p class="map-note">אפשר לבחור כוכב בכל סדר. ההישגים נשמרים במכשיר. סיום כוכב מעניק גביש, וחזרה מאפשרת לשפר כוכבים.</p>`;
     bindNav();
@@ -237,8 +237,8 @@
     view = "sim";
     const last = save.sims[0];
     app.innerHTML = topbar() + `
-      <section class="sim-card"><h2>🛰️ מיני־סימולציה</h2><p>15 דקות, 20 שאלות — 4 מכל אחד מ־5 הפרקים הרשמיים. מתאימה לתרגול באמצע השבוע.</p><button class="btn" id="mini">התחילי מיני־סימולציה</button></section>
-      <section class="sim-card"><h2>🌌 סימולציה מלאה</h2><p>5 פרקים × 12 דקות = 60 דקות, 50 שאלות. מדמה את קצב מבחן שלב ב׳.</p><button class="btn" id="full">התחילי סימולציה מלאה</button></section>
+      <section class="sim-card"><h2>🛰️ מיני־סימולציה</h2><p>15 דקות, 20 שאלות — 4 מכל אחד מ־5 הפרקים המרכזיים. מתאימה לתרגול באמצע השבוע.</p><button class="btn" id="mini">התחילי מיני־סימולציה</button></section>
+      <section class="sim-card"><h2>🌌 סימולציה מלאה</h2><p>5 פרקים × 12 דקות = 60 דקות, 50 שאלות. אתגר מלא בקצב רגוע וממוקד.</p><button class="btn" id="full">התחילי סימולציה מלאה</button></section>
       ${last ? `<div class="panel"><h2>ניסיון אחרון</h2><p>${esc(last.label)} · ${last.score}% · ${last.correct}/${last.total}</p></div>` : ""}
       <p class="map-note">בסימולציה אין רמזים. אפשר לדלג, לחזור לשאלות, לעצור את הטיימר או להסתיר אותו.</p>`;
     bindNav();
@@ -334,7 +334,7 @@
       return;
     }
     if (sim.si < sim.sections.length - 1) {
-      if (sim.sectionMode && !confirm("לעבור לפרק הבא? אי אפשר לחזור לפרק הקודם, כמו במבחן.")) return;
+      if (sim.sectionMode && !confirm("לעבור לפרק הבא? אי אפשר לחזור לפרק הקודם.")) return;
       sim.si += 1;
       sim.qi = 0;
       if (sim.sectionMode) sim.remaining = 12 * 60;
@@ -384,9 +384,10 @@
   function renderPlan() {
     view = "plan";
     const days = daysUntil(save.examDate);
-    const dayText = days > 0 ? days + " ימים למבחן" : days === 0 ? "המבחן היום!" : "התאריך עבר — אפשר לעדכן אותו";
+    const dayText = days > 0 ? days + " ימים עד האתגר הגדול" : days === 0 ? "האתגר הגדול היום!" : "התאריך עבר — אפשר לעדכן אותו";
     app.innerHTML = topbar() + `
-      <section class="countdown"><div class="small">ספירה לאחור לשלב ב׳</div><strong>${dayText}</strong><p>תאריך יעד: ${esc(save.examDate)}. אפשר לעדכן כשמגיעה ההזמנה המדויקת.</p><div class="date-row"><label>עדכון תאריך <input type="date" id="examDate" value="${esc(save.examDate)}"></label></div></section>
+      <section class="countdown"><div class="small">ספירה לאחור לאתגר הגדול</div><strong>${dayText}</strong><p>תאריך היעד: ${esc(save.examDate)}. אפשר לעדכן את התאריך בכל עת.</p><div class="date-row"><label>עדכון תאריך <input type="date" id="examDate" value="${esc(save.examDate)}"></label></div></section>
+      <p class="map-note">תוכנית אתגר ל־10 שבועות לכיתה ב׳ — חשיבה, שפה וחשבון.</p>
       ${PLAN.map((phase) => `<section class="phase"><h3>${esc(phase.phase)}</h3><p class="muted">${esc(phase.note)}</p>${phase.weeks.map((w) => `<div class="week"><strong>${esc(w.title)}</strong>${w.tasks.map((t, i) => {
         const key = w.id + "-" + i;
         return `<label><input type="checkbox" data-plan="${key}" ${save.plan[key] ? "checked" : ""}> ${esc(t)}</label>`;
@@ -407,6 +408,7 @@
     view = "parents";
     const weak = Q.PLANETS.map((p) => ({ p, acc: accuracy(p.id) })).filter((x) => x.acc !== null).sort((a, b) => a.acc - b.acc);
     app.innerHTML = topbar() + `
+      <section class="panel"><h2>תוכנית אתגר ל־10 שבועות לכיתה ב׳</h2><p>מעקב אחרי תרגול חשיבה, שפה וחשבון: כוכבים, גבישים, דיוק וסימולציות.</p></section>
       <section class="panel"><h2>התקדמות לפי כוכב</h2>${Q.PLANETS.map((p) => {
         const acc = accuracy(p.id);
         return `<div class="stat-row"><span>${p.symbol} ${esc(p.name)}</span><span>⭐ ${save.best[p.id] || 0} · ${acc === null ? "עדיין לא תורגל" : acc + "% דיוק"}</span></div>`;

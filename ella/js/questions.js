@@ -5,7 +5,7 @@
   const { rand, pick, shuffle, choiceOpts } = U;
 
   const PLANETS = [
-    { id: "analogies", name: "מה הקשר בין המילים?", symbol: "🔗", desc: "אנלוגיות מילוליות כמו במבחן", official: true, color: ["#ffe19b", "#d8754c", "#ffc36a66"] },
+    { id: "analogies", name: "מה הקשר בין המילים?", symbol: "🔗", desc: "אנלוגיות מילוליות וקשרים בין מילים", official: true, color: ["#ffe19b", "#d8754c", "#ffc36a66"] },
     { id: "sentences", name: "השלמת משפטים", symbol: "✍️", desc: "מילים חסרות ומילות קישור", official: true, color: ["#e0c6ff", "#8648bd", "#b18ff666"] },
     { id: "wordproblems", name: "בעיות מילוליות בחשבון", symbol: "🧮", desc: "שתי פעולות, כסף, גיל ומשוואות", official: true, color: ["#9ff8da", "#3a9e97", "#43d8c966"] },
     { id: "numbershapes", name: "מספרים בצורות וסדרות", symbol: "🔢", desc: "סדרות, פירמידות וצורות עם כלל", official: true, color: ["#c1f5fb", "#438bc5", "#74e8fe66"] },
