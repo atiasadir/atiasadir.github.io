@@ -55,6 +55,9 @@ defaults:
     values: { layout: project }
   - scope: { path: "" }
     values: { layout: page }
+  # Static exam-prep app at /ella/: copy verbatim, keep it off the sitemap.
+  - scope: { path: "ella/index.html" }
+    values: { sitemap: false }
 
 nav:
   - { title: Blog, url: / }
